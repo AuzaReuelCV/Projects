@@ -17,19 +17,25 @@ public final class DBConnection {
     private static final String USER = "root";
     private static final String PASSWORD = "";
 
-    private DBConnection() { }
+    private DBConnection() {
+    }
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
     public static void testConnection() {
+
         try (Connection con = getConnection()) {
 
-            System.out.println("Connected to javapos: " + !con.isClosed());
+            System.out.println(
+                "Connected to javapos: " + !con.isClosed()
+            );
 
         } catch (SQLException ex) {
+
             ex.printStackTrace();
+
         }
     }
 }
